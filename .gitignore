@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ManimGL render outputs & cache
+Manim/media/
+Manim/videos/
+Manim/images/
+Manim/texts/
+Manim/Tex/
+Manim/partial_movie_files/
+Manim/**/*.mp4
+Manim/**/*.mov
+Manim/**/*.gif
+Manim/**/*.png
+
+# Python bytecode
+Manim/**/__pycache__/
+*.py[cod]
