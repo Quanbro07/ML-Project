@@ -1,4 +1,4 @@
-# Báo cáo Thực nghiệm: Khảo sát Độ dung nạp lỗi ($r$) và Ảnh hưởng của Kiểu dữ liệu trong `kNNModel`
+Báo cáo Thực nghiệm: Khảo sát Độ dung nạp lỗi () và Ảnh hưởng của Kiểu dữ liệu trong `kNNModel`
 
 > **Phạm vi báo cáo:**
 >
@@ -80,7 +80,6 @@ Khi $r = 0$, hình cầu đại diện dừng mở rộng ngay khi chạm điể
 | `StandardKNN (k=5)`             |              —              |          —          |       `0.00 → 0.00`       |       `81.93% → 77.82%`       |         $-4.11$         |
 
 ![1795835614125](image/report_error_tolerance_r/1795835614125.png)
-
 
 ![1795835623240](image/report_error_tolerance_r/1795835623240.png)
 
