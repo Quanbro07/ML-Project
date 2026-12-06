@@ -1,0 +1,48 @@
+1
+00:00:00,100 --> 00:00:04,097
+Take a closer look at those three tiny bold circles along the edges.
+
+2
+00:00:04,047 --> 00:00:06,573
+Each one covers only a single point.
+
+3
+00:00:06,573 --> 00:00:11,078
+In real data, isolated points like these are often noise or outliers.
+
+4
+00:00:11,078 --> 00:00:16,586
+To make the model cleaner and more resilient, the paper introduces two pruning mechanisms.
+
+5
+00:00:16,586 --> 00:00:19,529
+The first is post-pruning with a threshold N.
+
+6
+00:00:19,660 --> 00:00:29,959
+We discard any weak representative covering at most N points — say, single-point spheres — remove those points from the training set, and rebuild the model once.
+
+7
+00:00:29,909 --> 00:00:34,323
+Instantly, the representation becomes far cleaner and more compact.
+
+8
+00:00:34,323 --> 00:00:41,706
+The second mechanism is even more powerful: an error-tolerant degree, r, built directly into sphere expansion.
+
+9
+00:00:41,706 --> 00:00:45,990
+Imagine a single noisy orange point sitting right inside a blue neighborhood.
+
+10
+00:00:46,108 --> 00:00:56,303
+When r equals zero — demanding one hundred percent purity — the blue sphere stops prematurely, shattering the region into tiny fragments and causing severe overfitting.
+
+11
+00:00:56,253 --> 00:01:05,979
+By setting r to just one, a sphere is allowed to tolerate a single mislabeled point trapped inside, letting it keep expanding to capture the true surrounding cluster.
+
+12
+00:01:05,979 --> 00:01:10,016
+In effect, r acts as a geometric regularizer against noise.
+
