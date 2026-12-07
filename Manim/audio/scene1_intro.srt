@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:05,256
+The k-Nearest Neighbors algorithm is one of the most intuitive ideas in machine learning.
+
+2
+00:00:05,206 --> 00:00:11,117
+To classify a new data point, you simply look at its k closest neighbors and take a majority vote.
+
+3
+00:00:11,117 --> 00:00:16,195
+It is beautifully simple... yet in practice, it suffers from two stubborn flaws.
+
+4
+00:00:16,195 --> 00:00:18,760
+First, k-NN is a lazy learner.
+
+5
+00:00:18,760 --> 00:00:21,117
+It never builds a summary of the data.
+
+6
+00:00:21,244 --> 00:00:30,371
+Instead, it memorizes the entire training set and measures the distance to every single point at query time — costing big O of n per prediction.
+
+7
+00:00:30,321 --> 00:00:35,217
+On a real-time system with millions of records, that quickly becomes a bottleneck.
+
+8
+00:00:35,217 --> 00:00:46,688
+Second, its accuracy hinges heavily on picking a single, global constant k. Change k from one, to three, to five, and the predicted class can flip back and forth.
+
+9
+00:00:46,804 --> 00:00:53,626
+So here is the question: can we keep the geometric intuition of k-NN, while eliminating both of these weaknesses?
+
