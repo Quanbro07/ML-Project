@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:10,047
+Once training finishes, we can throw away the raw training data entirely and classify new queries using only these spheres, following three simple geometric rules.
+
+2
+00:00:09,997 --> 00:00:16,690
+Rule one: if a test point falls inside exactly one sphere, we immediately assign that sphere's class.
+
+3
+00:00:16,804 --> 00:00:27,376
+Rule two: if it lands in the overlapping region of two or more spheres with different labels, we trust the sphere with the largest Num — the neighborhood backed by more training evidence.
+
+4
+00:00:27,326 --> 00:00:31,233
+And rule three: what if the point lies outside every sphere?
+
+5
+00:00:31,233 --> 00:00:39,657
+Instead of measuring distance to the centers, we measure distance to each sphere's nearest surface — simply the center distance minus its radius Sim.
+
+6
+00:00:39,657 --> 00:00:42,548
+Whichever boundary is closest wins the vote.
+

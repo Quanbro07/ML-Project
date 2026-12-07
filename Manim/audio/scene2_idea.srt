@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:06,779
+In 2003, Gongde Guo and his colleagues proposed an elegant geometric answer called the k-NN Model.
+
+2
+00:00:06,729 --> 00:00:10,375
+Look closely at how data actually lives in feature space.
+
+3
+00:00:10,375 --> 00:00:16,065
+Points sharing the same class rarely scatter evenly — they tend to form tight local clusters.
+
+4
+00:00:16,065 --> 00:00:24,672
+Rather than storing all nine blue points here, imagine replacing the entire cluster with a single representative sphere centered at point d sub i.
+
+5
+00:00:24,796 --> 00:00:40,475
+To capture the whole neighborhood, we only need four lightweight pieces of information: the class label, the radius Sim — defined as the distance to the farthest point inside the cluster — the count Num of how many points it covers, and the center coordinates themselves.
+
+6
+00:00:40,475 --> 00:00:42,232
+Notice something clever here.
+
+7
+00:00:42,232 --> 00:00:45,579
+The value of k is no longer fixed by hand.
+
+8
+00:00:45,700 --> 00:00:53,864
+Each region automatically discovers its own optimal local k — equal to Num — adapted directly to the local density of the data.
+
