@@ -85,15 +85,15 @@ class Scene05Classification(KNNBaseScene):
         spheres_map = self.build_pruned_spheres_map(show_num=True)
         spheres_group = VGroup(*spheres_map.values())
         training_points = self.build_pruned_points_group()
-        footer = make_citation_footer("Mục 2.4–2.5: Phân loại 3 luật — kNNModel (Guo et al., 2003)")
+        footer = make_citation_footer("Sec. 2.4–2.5: Three Classification Rules — kNNModel (Guo et al., 2003)")
 
         self.add(plane, spheres_group, training_points, footer)
         self.pause("intro_hold_points")
 
         # (4:25 - 4:35) Xóa sạch điểm gốc → chỉ giữ 7 đại diện + thẻ độ phức tạp O(|M|m)
         intro_banner = make_rule_banner(
-            "Phân loại mẫu mới dₜ chỉ với |M| = 7 đại diện",
-            "Loại bỏ tập huấn luyện gốc — truy vấn giảm từ O(n·m) xuống O(|M|·m)",
+            "Classifying a new query dₜ with only |M| = 7 spheres",
+            "Raw training set discarded — query cost drops from O(n·m) to O(|M|·m)",
             accent=COLOR_GREEN,
         ).to_corner(UL, buff=0.28)
 
@@ -108,8 +108,8 @@ class Scene05Classification(KNNBaseScene):
         # LUẬT 1 — ĐƠN BAO PHỦ
         # =====================================================================
         rule1_banner = make_rule_banner(
-            "Luật 1 — Đơn bao phủ: d(dₜ, dⱼ) ≤ Sim(dⱼ)",
-            "Rơi gọn vào đúng 1 hình cầu → gán trực tiếp nhãn của hình cầu đó",
+            "Rule 1 — Single Coverage: d(dₜ, dⱼ) ≤ Sim(dⱼ)",
+            "Falls inside exactly one sphere → assign that sphere's class directly",
             accent=COLOR_CLASS_A,
         ).to_corner(UL, buff=0.28)
 
@@ -148,8 +148,8 @@ class Scene05Classification(KNNBaseScene):
         # LUẬT 2 — ĐA BAO PHỦ
         # =====================================================================
         rule2_banner = make_rule_banner(
-            "Luật 2 — Đa bao phủ (vùng giao)",
-            "Chọn hình cầu có Num lớn nhất (nếu hòa → ưu tiên bán kính Sim nhỏ hơn)",
+            "Rule 2 — Multiple Coverage (Overlap)",
+            "Pick the sphere with largest Num (tie-break → smaller radius Sim)",
             accent=COLOR_ACCENT,
         ).to_corner(UL, buff=0.28)
 
@@ -183,8 +183,8 @@ class Scene05Classification(KNNBaseScene):
         )
 
         cmp_badge = make_rule_banner(
-            "Num: 9 > 6  →  Chọn Lớp Xanh",
-            "Vùng dữ liệu đông hơn có sức nặng thống kê cao hơn",
+            "Num: 9 > 6  →  Assign Blue Class",
+            "Larger neighborhood carries stronger training evidence",
             accent=COLOR_CLASS_A,
         )
         cmp_badge.next_to(VGroup(s_blue.circle, s_orange.circle), DOWN, buff=0.20)
@@ -221,8 +221,8 @@ class Scene05Classification(KNNBaseScene):
         # LUẬT 3 — NẰM NGOÀI TẤT CẢ
         # =====================================================================
         rule3_banner = make_rule_banner(
-            "Luật 3 — Nằm ngoài tất cả hình cầu",
-            "Chọn hình cầu có khoảng cách tới bề mặt biên nhỏ nhất: Δ = d(dₜ, dⱼ) − Sim(dⱼ)",
+            "Rule 3 — Outside All Spheres",
+            "Pick the sphere with nearest surface boundary: Δ = d(dₜ, dⱼ) − Sim(dⱼ)",
             accent=COLOR_TEST,
         ).to_corner(UL, buff=0.28)
 
@@ -278,8 +278,8 @@ class Scene05Classification(KNNBaseScene):
 
         # Giải thích cô đọng điểm hay: tâm Xanh gần hơn một chút nhưng biên Cam gần hơn hẳn!
         formula_card = make_rule_banner(
-            f"Δ Cam ({o_d:.2f} − 1.15 = {o_gap:.2f})  <  Δ Xanh ({b_d:.2f} − 0.80 = {b_gap:.2f})",
-            "Tính theo bề mặt biên thay vì tâm → chọn hình cầu Cam",
+            f"Δ Orange ({o_d:.2f} − 1.15 = {o_gap:.2f})  <  Δ Blue ({b_d:.2f} − 0.80 = {b_gap:.2f})",
+            "Measured to nearest boundary instead of center → assign Orange sphere",
             accent=COLOR_ACCENT,
         ).to_corner(DL, buff=0.28)
 

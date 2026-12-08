@@ -107,7 +107,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         acc_dict = data["accuracy"]
 
         title = vn_text(
-            "1. Kết quả tái lập trên 6 bộ dữ liệu UCI",
+            "1. Reproduction Results on 6 UCI Benchmarks",
             font_size=FS_TITLE,
             color=TEXT_PRIMARY,
             weight="BOLD",
@@ -134,7 +134,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         left_panel.move_to(LEFT * 3.15 + DOWN * 0.18)
 
         left_h = vn_text(
-            "Nén dữ liệu huấn luyện (r = 1)",
+            "Training Data Reduction (r = 1)",
             font_size=FS_SUBTITLE - 2,
             color=COLOR_GREEN,
             weight="BOLD",
@@ -152,7 +152,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         bar_fill.set_y(bar_bg.get_y())
 
         size_lbl = vn_text(
-            f"kNN gốc: {data['orig_samples_avg']:.1f} mẫu (100%)",
+            f"Standard kNN: {data['orig_samples_avg']:.1f} samples (100%)",
             font_size=FS_SMALL + 1,
             color=TEXT_PRIMARY,
             weight="BOLD",
@@ -174,15 +174,15 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         shrunk_bar.set_y(bar_bg.get_y())
 
         new_size_lbl = vn_text(
-            f"kNNModel: {data['reps_avg']:.1f} đại diện (chỉ còn {rem_pct:.1f}%)",
+            f"kNNModel: {data['reps_avg']:.1f} representatives (only {rem_pct:.1f}%)",
             font_size=FS_SMALL + 1,
             color=COLOR_GREEN,
             weight="BOLD",
         ).next_to(bar_bg, DOWN, buff=0.22)
 
         comp_badge = make_rule_banner(
-            f"Tỷ lệ nén đạt {comp_pct:.1f}%  (dải {data['comp_range_text']})",
-            "Giảm > 90% bộ nhớ lưu trữ → suy luận nhanh hơn 10–20×",
+            f"Reduction Rate: {comp_pct:.1f}%  (range {data['comp_range_text']})",
+            "Over 90% storage saved → 10–20× faster query inference",
             accent=COLOR_GREEN,
         )
         if comp_badge.get_width() > 5.3:
@@ -202,7 +202,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         right_panel.move_to(RIGHT * 3.15 + DOWN * 0.18)
 
         right_h = vn_text(
-            "Độ chính xác trung bình (%)",
+            "Average Classification Accuracy (%)",
             font_size=FS_SUBTITLE - 2,
             color=COLOR_ACCENT,
             weight="BOLD",
@@ -266,7 +266,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         )
 
         takeaway = make_takeaway_strip(
-            "Kết luận 1: Nén trên 90% dữ liệu nhưng vẫn duy trì độ chính xác vượt C5.0 và kNN truyền thống.",
+            "Takeaway 1: Compresses >90% of training data while matching or outperforming C5.0 and standard kNN.",
             accent=COLOR_GREEN,
         ).to_edge(DOWN, buff=0.52)
 
@@ -283,19 +283,19 @@ class Scene06ResultsAndOutro(KNNBaseScene):
     # =========================================================================
     def _part2_overfit_and_noise(self):
         title = vn_text(
-            "2. Phản biện 1: Quá khớp tại r = 0 & Độ bền trước nhiễu nhãn",
+            "2. Critique 1: Overfitting at r = 0 & Label Noise Robustness",
             font_size=FS_TITLE - 2,
             color=COLOR_ACCENT,
             weight="BOLD",
         ).to_edge(UP, buff=0.32)
 
         sub = vn_text(
-            "Kiểm chứng vai trò điều hòa hình học của tham số dung nạp lỗi r > 0 (trung bình 6 bộ UCI)",
+            "Verifying the geometric regularization role of error tolerance r > 0 (avg. across 6 UCI datasets)",
             font_size=FS_SMALL + 1,
             color=TEXT_MUTED,
         ).next_to(title, DOWN, buff=0.12)
 
-        footer = make_citation_footer("Mục 5.2 — Bảng 8 (Dữ liệu sạch) & Bảng 9 (Tiêm 20% nhiễu nhãn)")
+        footer = make_citation_footer("Sec. 5.2 — Table 8 (Clean Data) & Table 9 (20% Label Noise Stress-Test)")
 
         self.play(
             FadeIn(title, shift=DOWN * 0.15),
@@ -310,7 +310,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         left_panel.move_to(LEFT * 3.15 + DOWN * 0.18)
 
         left_h = vn_text(
-            "Dữ liệu sạch: Overfit Gap (Train − Test)",
+            "Clean Data: Overfit Gap (Train − Test)",
             font_size=FS_BODY,
             color=COLOR_TEST,
             weight="BOLD",
@@ -332,8 +332,8 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         left_items = VGroup(left_panel, left_h, base_l)
 
         configs = [
-            (d0, -1.35, COLOR_TEST, "55.4% đơn điểm"),
-            (d2,  1.35, COLOR_GREEN, "Chỉ 13.0% đơn điểm"),
+            (d0, -1.35, COLOR_TEST, "55.4% singletons"),
+            (d2,  1.35, COLOR_GREEN, "Only 13.0% singletons"),
         ]
         for cfg, dx, col, note in configs:
             # Train bar & Test bar cạnh nhau (scale [60, 100] -> [0.4, 2.2])
@@ -367,7 +367,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
                 )
             )
 
-        legend_l = vn_text("Cột nhạt: Train  |  Cột đậm: Test", font_size=FS_CITATION, color=TEXT_MUTED)
+        legend_l = vn_text("Light bar: Train  |  Solid bar: Test", font_size=FS_CITATION, color=TEXT_MUTED)
         legend_l.move_to(left_panel.get_top() + DOWN * 0.78)
         left_items.add(legend_l)
 
@@ -386,7 +386,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         right_panel.move_to(RIGHT * 3.15 + DOWN * 0.18)
 
         right_h = vn_text(
-            "Tiêm 20% nhiễu nhãn: Mức sụt giảm Acc",
+            "20% Label Noise: Accuracy Drop",
             font_size=FS_BODY,
             color=COLOR_CLASS_A,
             weight="BOLD",
@@ -431,7 +431,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         )
 
         takeaway = make_takeaway_strip(
-            "Kết luận 2: Tham số r > 0 đóng vai trò bộ điều hòa hình học — cắt quá khớp & giữ độ bền cao nhất trước nhiễu (−2.4%).",
+            "Takeaway 2: Setting r > 0 acts as a geometric regularizer — cutting overfitting and keeping noise drop to −2.4%.",
             accent=COLOR_ACCENT,
         ).to_edge(DOWN, buff=0.52)
 
@@ -448,19 +448,19 @@ class Scene06ResultsAndOutro(KNNBaseScene):
     # =========================================================================
     def _part3_nominal_and_heom_gower(self):
         title = vn_text(
-            "3. Phản biện 2: Giới hạn Euclidean trên dữ liệu hỗn hợp & Đề xuất HEOM/Gower",
+            "3. Critique 2: Euclidean Limits on Mixed Data & HEOM/Gower Metrics",
             font_size=FS_TITLE - 5,
             color=COLOR_TEST,
             weight="BOLD",
         ).to_edge(UP, buff=0.32)
 
         sub = vn_text(
-            "One-Hot Encoding tạo bước nhảy √2, chiếm 87%–97% tổng khoảng cách và gây 99.9% đồng khoảng cách",
+            "One-Hot Encoding creates √2 jumps, dominating 87%–97% of squared distance and causing 99.9% ties",
             font_size=FS_SMALL + 1,
             color=TEXT_MUTED,
         ).next_to(title, DOWN, buff=0.12)
 
-        footer = make_citation_footer("Mục 5.3–5.4 — Bảng 10 & Bảng 12 (Dữ liệu hỗn hợp Heart & Aust)")
+        footer = make_citation_footer("Sec. 5.3–5.4 — Tables 10 & 12 (Mixed Datasets: Heart & Aust)")
 
         self.play(
             FadeIn(title, shift=DOWN * 0.15),
@@ -477,7 +477,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
 
         ax_x = Arrow(center + LEFT * 1.65, center + RIGHT * 1.95, buff=0, stroke_width=1.8, color=TEXT_MUTED)
         ax_y = Arrow(center + DOWN * 1.55, center + UP * 1.65, buff=0, stroke_width=1.8, color=TEXT_MUTED)
-        lx = vn_text("Số [0,1]", font_size=FS_CITATION, color=TEXT_MUTED).next_to(ax_x, RIGHT, buff=0.06)
+        lx = vn_text("Num [0,1]", font_size=FS_CITATION, color=TEXT_MUTED).next_to(ax_x, RIGHT, buff=0.06)
         ly = vn_text("Nominal (OHE)", font_size=FS_CITATION, color=COLOR_TEST).next_to(ax_y, UP, buff=0.06)
 
         self.play(
@@ -489,7 +489,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
 
         nom_pt = Dot(center + RIGHT * 1.15 + UP * 1.15, radius=0.10, color=COLOR_TEST)
         jump_line = DashedLine(center, nom_pt.get_center(), dash_length=0.09, color=COLOR_TEST, stroke_width=2.8)
-        sqrt2_lbl = vn_text("Nhảy √2 (Δd² = 2.0)", font_size=FS_SMALL, color=COLOR_TEST, weight="BOLD")
+        sqrt2_lbl = vn_text("√2 Jump (Δd² = 2.0)", font_size=FS_SMALL, color=COLOR_TEST, weight="BOLD")
         sqrt2_lbl.next_to(jump_line.get_center(), UL, buff=0.10)
 
         warped = sphere.copy()
@@ -497,7 +497,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         warped.set_stroke(COLOR_TEST, width=3.0).set_fill(COLOR_TEST, opacity=0.16)
 
         anatomy_note = vn_text(
-            f"OHE lấn át: Heart {NOMINAL_ANATOMY['heart_ohe_nonnum_pct']:.1f}%  |  Aust {NOMINAL_ANATOMY['aust_ohe_nonnum_pct']:.1f}%",
+            f"OHE share: Heart {NOMINAL_ANATOMY['heart_ohe_nonnum_pct']:.1f}%  |  Aust {NOMINAL_ANATOMY['aust_ohe_nonnum_pct']:.1f}%",
             font_size=FS_CITATION,
             color=COLOR_TEST,
         ).move_to(LEFT * 3.45 + DOWN * 2.05)
@@ -517,14 +517,14 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         right_panel.move_to(RIGHT * 3.05 + DOWN * 0.12)
 
         right_h = vn_text(
-            "Đề xuất: Độ đo hỗn hợp HEOM & Gower",
+            "Proposal: Heterogeneous HEOM & Gower Metrics",
             font_size=FS_BODY,
             color=COLOR_GREEN,
             weight="BOLD",
         ).move_to(right_panel.get_top() + DOWN * 0.38)
 
         formula_mini = vn_text(
-            "Chặn biến rời rạc ≤ 1.0  •  Khôi phục biến số ×2.7 (Heart), ×4.6 (Aust)",
+            "Caps categorical diff ≤ 1.0  •  Restores numeric weight ×2.7 (Heart), ×4.6 (Aust)",
             font_size=FS_CITATION,
             color=TEXT_MUTED,
         ).next_to(right_h, DOWN, buff=0.10)
@@ -578,7 +578,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         )
 
         takeaway = make_takeaway_strip(
-            "Kết luận 3: HEOM & Gower xóa bước nhảy √2, nâng độ chính xác thêm +4.8% (Heart) và +3.1% (Aust).",
+            "Takeaway 3: HEOM & Gower remove √2 distortion, boosting accuracy by +4.8% (Heart) and +3.1% (Aust).",
             accent=COLOR_GREEN,
         ).to_edge(DOWN, buff=0.52)
 
@@ -592,14 +592,14 @@ class Scene06ResultsAndOutro(KNNBaseScene):
     # =========================================================================
     def _part4_end_screen(self):
         heading = vn_text(
-            "Cảm ơn các bạn đã theo dõi!",
+            "Thank you for watching!",
             font_size=FS_TITLE + 2,
             color=COLOR_CLASS_A,
             weight="BOLD",
         ).to_edge(UP, buff=0.72)
 
         ref_title = vn_text(
-            "Tài liệu tham khảo chính",
+            "Key References",
             font_size=FS_SUBTITLE - 2,
             color=COLOR_ACCENT,
             weight="BOLD",
@@ -618,7 +618,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         refs.next_to(heading, DOWN, buff=0.55)
 
         org_line = vn_text(
-            "Khoa Công nghệ Thông tin – Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM",
+            "Faculty of Information Technology — VNU-HCM University of Science",
             font_size=FS_BODY,
             color=TEXT_PRIMARY,
             weight="BOLD",

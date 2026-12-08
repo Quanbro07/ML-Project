@@ -112,7 +112,7 @@ SCENE6_DATA_SOURCE: str = "repro"  # Đổi sang "paper" nếu muốn khớp s�
 
 EXPERIMENT_SUMMARY: dict[str, dict] = {
     "repro": {
-        "source_note": "Tái lập 5-fold CV chống rò rỉ dữ liệu — Bảng 3 & 4 (r = 1, N > 2)",
+        "source_note": "Leakage-free 5-fold CV Reproduction — Tables 3 & 4 (r = 1, N > 2)",
         "orig_samples_avg": 378.3,
         "reps_avg": 26.7,
         "compression_pct": 92.45,       # Bảng 4: r=1, N>2 (dải 90.19% – 95.94%)
@@ -123,10 +123,10 @@ EXPERIMENT_SUMMARY: dict[str, dict] = {
             "kNN (K=3)": 82.18,
             "kNNModel": 83.14,          # N > 2
         },
-        "paper_ref_note": "Bài báo gốc: C5.0 81.4%  •  kNN 83.5%  •  kNNModel 83.8%",
+        "paper_ref_note": "Original Paper: C5.0 81.4%  •  kNN 83.5%  •  kNNModel 83.8%",
     },
     "paper": {
-        "source_note": "Trung bình 6 bộ UCI — Guo et al. (2003), Bảng 3 & 5",
+        "source_note": "Average over 6 UCI Datasets — Guo et al. (2003), Tables 3 & 5",
         "orig_samples_avg": 378.3,
         "reps_avg": 36.3,
         "compression_pct": 90.41,       # Bảng 5 (Paper Avg)
@@ -137,7 +137,7 @@ EXPERIMENT_SUMMARY: dict[str, dict] = {
             "kNN (K=3)": 83.52,
             "kNNModel": 83.76,          # N > 1
         },
-        "paper_ref_note": "Tái lập nhóm: C5.0 80.3%  •  kNN 82.2%  •  kNNModel 83.1%",
+        "paper_ref_note": "Group Repro: C5.0 80.3%  •  kNN 82.2%  •  kNNModel 83.1%",
     },
 }
 
