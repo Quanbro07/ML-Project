@@ -1,0 +1,125 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,12,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.59,Default,,0,0,0,,The k-Nearest Neighbors algorithm is one of
+Dialogue: 0,0:00:02.59,0:00:05.20,Default,,0,0,0,,the most intuitive ideas in machine learning.
+Dialogue: 0,0:00:05.20,0:00:08.12,Default,,0,0,0,,To classify a new data point, you simply look at
+Dialogue: 0,0:00:08.12,0:00:11.11,Default,,0,0,0,,its k closest neighbors and take a majority vote.
+Dialogue: 0,0:00:11.11,0:00:13.94,Default,,0,0,0,,It is beautifully simple... yet in practice,
+Dialogue: 0,0:00:13.94,0:00:16.19,Default,,0,0,0,,it suffers from two stubborn flaws.
+Dialogue: 0,0:00:16.19,0:00:18.76,Default,,0,0,0,,First, k-NN is a lazy learner.
+Dialogue: 0,0:00:18.76,0:00:21.11,Default,,0,0,0,,It never builds a summary of the data.
+Dialogue: 0,0:00:21.24,0:00:24.37,Default,,0,0,0,,Instead, it memorizes the entire training set and
+Dialogue: 0,0:00:24.37,0:00:27.31,Default,,0,0,0,,measures the distance to every single point at
+Dialogue: 0,0:00:27.31,0:00:30.32,Default,,0,0,0,,query time — costing big O of n per prediction.
+Dialogue: 0,0:00:30.32,0:00:32.61,Default,,0,0,0,,On a real-time system with millions of
+Dialogue: 0,0:00:32.61,0:00:35.21,Default,,0,0,0,,records, that quickly becomes a bottleneck.
+Dialogue: 0,0:00:35.21,0:00:39.22,Default,,0,0,0,,Second, its accuracy hinges heavily on picking a single,
+Dialogue: 0,0:00:39.22,0:00:43.24,Default,,0,0,0,,global constant k. Change k from one, to three, to five,
+Dialogue: 0,0:00:43.24,0:00:46.68,Default,,0,0,0,,and the predicted class can flip back and forth.
+Dialogue: 0,0:00:46.80,0:00:50.45,Default,,0,0,0,,So here is the question: can we keep the geometric intuition
+Dialogue: 0,0:00:50.45,0:00:53.62,Default,,0,0,0,,of k-NN, while eliminating both of these weaknesses?
+Dialogue: 0,0:00:53.70,0:00:57.11,Default,,0,0,0,,In 2003, Gongde Guo and his colleagues proposed an
+Dialogue: 0,0:00:57.11,0:01:00.32,Default,,0,0,0,,elegant geometric answer called the k-NN Model.
+Dialogue: 0,0:01:00.32,0:01:03.97,Default,,0,0,0,,Look closely at how data actually lives in feature space.
+Dialogue: 0,0:01:03.97,0:01:06.69,Default,,0,0,0,,Points sharing the same class rarely scatter
+Dialogue: 0,0:01:06.69,0:01:09.66,Default,,0,0,0,,evenly — they tend to form tight local clusters.
+Dialogue: 0,0:01:09.66,0:01:12.41,Default,,0,0,0,,Rather than storing all nine blue points here,
+Dialogue: 0,0:01:12.41,0:01:15.40,Default,,0,0,0,,imagine replacing the entire cluster with a single
+Dialogue: 0,0:01:15.40,0:01:18.27,Default,,0,0,0,,representative sphere centered at point d sub i.
+Dialogue: 0,0:01:18.39,0:01:21.44,Default,,0,0,0,,To capture the whole neighborhood, we only need four
+Dialogue: 0,0:01:21.44,0:01:24.67,Default,,0,0,0,,lightweight pieces of information: the class label, the
+Dialogue: 0,0:01:24.67,0:01:27.73,Default,,0,0,0,,radius Sim — defined as the distance to the farthest
+Dialogue: 0,0:01:27.73,0:01:30.78,Default,,0,0,0,,point inside the cluster — the count Num of how many
+Dialogue: 0,0:01:30.78,0:01:34.07,Default,,0,0,0,,points it covers, and the center coordinates themselves.
+Dialogue: 0,0:01:34.07,0:01:35.83,Default,,0,0,0,,Notice something clever here.
+Dialogue: 0,0:01:35.83,0:01:39.17,Default,,0,0,0,,The value of k is no longer fixed by hand.
+Dialogue: 0,0:01:39.30,0:01:42.11,Default,,0,0,0,,Each region automatically discovers its own
+Dialogue: 0,0:01:42.11,0:01:44.72,Default,,0,0,0,,optimal local k — equal to Num — adapted
+Dialogue: 0,0:01:44.72,0:01:47.46,Default,,0,0,0,,directly to the local density of the data.
+Dialogue: 0,0:01:47.53,0:01:49.05,Default,,0,0,0,,So how do we construct this
+Dialogue: 0,0:01:49.05,0:01:51.08,Default,,0,0,0,,collection of spheres automatically?
+Dialogue: 0,0:01:51.08,0:01:54.47,Default,,0,0,0,,We start by computing the pairwise distance matrix across
+Dialogue: 0,0:01:54.47,0:01:57.97,Default,,0,0,0,,the training set and tagging every data point as ungrouped.
+Dialogue: 0,0:01:57.97,0:02:01.32,Default,,0,0,0,,Now, in each iteration, every ungrouped point looks outward
+Dialogue: 0,0:02:01.32,0:02:04.74,Default,,0,0,0,,in increasing order of distance, expanding a local sphere as
+Dialogue: 0,0:02:04.74,0:02:08.09,Default,,0,0,0,,far as it can until it hits a point from a different class.
+Dialogue: 0,0:02:08.09,0:02:11.14,Default,,0,0,0,,That gives each point its largest pure local neighborhood.
+Dialogue: 0,0:02:11.24,0:02:14.05,Default,,0,0,0,,Next, we pick the single largest neighborhood
+Dialogue: 0,0:02:14.05,0:02:16.80,Default,,0,0,0,,globally — the one covering the most points.
+Dialogue: 0,0:02:16.80,0:02:18.34,Default,,0,0,0,,And what if there is a tie?
+Dialogue: 0,0:02:18.34,0:02:21.20,Default,,0,0,0,,We break it by choosing the sphere with the smallest
+Dialogue: 0,0:02:21.20,0:02:24.33,Default,,0,0,0,,radius Sim, favoring the region with the highest density.
+Dialogue: 0,0:02:24.33,0:02:26.80,Default,,0,0,0,,Once chosen, that sphere is added to our
+Dialogue: 0,0:02:26.80,0:02:29.52,Default,,0,0,0,,model M, and every point inside it is marked
+Dialogue: 0,0:02:29.52,0:02:32.06,Default,,0,0,0,,as grouped — shown here as hollow shapes.
+Dialogue: 0,0:02:32.06,0:02:34.11,Default,,0,0,0,,We simply repeat this greedy cycle
+Dialogue: 0,0:02:34.11,0:02:36.28,Default,,0,0,0,,on whatever ungrouped points remain.
+Dialogue: 0,0:02:36.42,0:02:38.77,Default,,0,0,0,,A second sphere covers eight orange
+Dialogue: 0,0:02:38.77,0:02:41.66,Default,,0,0,0,,points... then a third... a fourth... until
+Dialogue: 0,0:02:41.66,0:02:44.14,Default,,0,0,0,,not a single ungrouped point is left.
+Dialogue: 0,0:02:44.14,0:02:46.70,Default,,0,0,0,,Out of thirty-six original training points,
+Dialogue: 0,0:02:46.70,0:02:49.19,Default,,0,0,0,,the entire dataset has now been compressed
+Dialogue: 0,0:02:49.19,0:02:51.57,Default,,0,0,0,,into just ten spherical representatives.
+Dialogue: 0,0:03:12.53,0:03:14.48,Default,,0,0,0,,Take a closer look at those three
+Dialogue: 0,0:03:14.48,0:03:16.48,Default,,0,0,0,,tiny bold circles along the edges.
+Dialogue: 0,0:03:16.48,0:03:19.00,Default,,0,0,0,,Each one covers only a single point.
+Dialogue: 0,0:03:19.00,0:03:21.26,Default,,0,0,0,,In real data, isolated points like
+Dialogue: 0,0:03:21.26,0:03:23.51,Default,,0,0,0,,these are often noise or outliers.
+Dialogue: 0,0:03:23.51,0:03:26.29,Default,,0,0,0,,To make the model cleaner and more resilient,
+Dialogue: 0,0:03:26.29,0:03:29.01,Default,,0,0,0,,the paper introduces two pruning mechanisms.
+Dialogue: 0,0:03:29.01,0:03:31.96,Default,,0,0,0,,The first is post-pruning with a threshold N.
+Dialogue: 0,0:03:32.09,0:03:35.51,Default,,0,0,0,,We discard any weak representative covering at most N
+Dialogue: 0,0:03:35.51,0:03:39.12,Default,,0,0,0,,points — say, single-point spheres — remove those points
+Dialogue: 0,0:03:39.12,0:03:42.34,Default,,0,0,0,,from the training set, and rebuild the model once.
+Dialogue: 0,0:03:42.34,0:03:44.81,Default,,0,0,0,,Instantly, the representation becomes
+Dialogue: 0,0:03:44.81,0:03:46.75,Default,,0,0,0,,far cleaner and more compact.
+Dialogue: 0,0:03:46.75,0:03:50.31,Default,,0,0,0,,The second mechanism is even more powerful: an error-
+Dialogue: 0,0:03:50.31,0:03:54.13,Default,,0,0,0,,tolerant degree, r, built directly into sphere expansion.
+Dialogue: 0,0:03:54.13,0:03:56.11,Default,,0,0,0,,Imagine a single noisy orange point
+Dialogue: 0,0:03:56.11,0:03:58.42,Default,,0,0,0,,sitting right inside a blue neighborhood.
+Dialogue: 0,0:03:58.54,0:04:02.02,Default,,0,0,0,,When r equals zero — demanding one hundred percent purity
+Dialogue: 0,0:04:02.02,0:04:05.56,Default,,0,0,0,,— the blue sphere stops prematurely, shattering the region
+Dialogue: 0,0:04:05.56,0:04:08.68,Default,,0,0,0,,into tiny fragments and causing severe overfitting.
+Dialogue: 0,0:04:08.68,0:04:12.06,Default,,0,0,0,,By setting r to just one, a sphere is allowed to tolerate
+Dialogue: 0,0:04:12.06,0:04:15.44,Default,,0,0,0,,a single mislabeled point trapped inside, letting it keep
+Dialogue: 0,0:04:15.44,0:04:18.41,Default,,0,0,0,,expanding to capture the true surrounding cluster.
+Dialogue: 0,0:04:18.41,0:04:22.44,Default,,0,0,0,,In effect, r acts as a geometric regularizer against noise.
+Dialogue: 0,0:04:27.53,0:04:31.10,Default,,0,0,0,,Once training finishes, we can throw away the raw training
+Dialogue: 0,0:04:31.10,0:04:34.48,Default,,0,0,0,,data entirely and classify new queries using only these
+Dialogue: 0,0:04:34.48,0:04:37.43,Default,,0,0,0,,spheres, following three simple geometric rules.
+Dialogue: 0,0:04:37.43,0:04:40.77,Default,,0,0,0,,Rule one: if a test point falls inside exactly one
+Dialogue: 0,0:04:40.77,0:04:44.12,Default,,0,0,0,,sphere, we immediately assign that sphere's class.
+Dialogue: 0,0:04:44.23,0:04:46.92,Default,,0,0,0,,Rule two: if it lands in the overlapping region
+Dialogue: 0,0:04:46.92,0:04:49.49,Default,,0,0,0,,of two or more spheres with different labels,
+Dialogue: 0,0:04:49.49,0:04:52.12,Default,,0,0,0,,we trust the sphere with the largest Num — the
+Dialogue: 0,0:04:52.12,0:04:54.75,Default,,0,0,0,,neighborhood backed by more training evidence.
+Dialogue: 0,0:04:54.75,0:04:58.66,Default,,0,0,0,,And rule three: what if the point lies outside every sphere?
+Dialogue: 0,0:04:58.66,0:05:01.41,Default,,0,0,0,,Instead of measuring distance to the centers, we
+Dialogue: 0,0:05:01.41,0:05:04.22,Default,,0,0,0,,measure distance to each sphere's nearest surface
+Dialogue: 0,0:05:04.22,0:05:07.09,Default,,0,0,0,,— simply the center distance minus its radius Sim.
+Dialogue: 0,0:05:07.09,0:05:09.98,Default,,0,0,0,,Whichever boundary is closest wins the vote.
+Dialogue: 0,0:05:10.80,0:05:15.04,Default,,0,0,0,,Across six classic UCI benchmarks — including Iris, Wine,
+Dialogue: 0,0:05:15.04,0:05:19.20,Default,,0,0,0,,Heart, and Diabetes — k-NN Model reduces the stored data
+Dialogue: 0,0:05:19.20,0:05:23.14,Default,,0,0,0,,by over ninety percent, speeding up classification by
+Dialogue: 0,0:05:23.14,0:05:27.30,Default,,0,0,0,,more than ten times while matching or outperforming both
+Dialogue: 0,0:05:27.30,0:05:30.12,Default,,0,0,0,,standard k-NN and C5.0 decision trees.
+Dialogue: 0,0:05:30.24,0:05:33.38,Default,,0,0,0,,Yet reproducing the paper also reveals an important
+Dialogue: 0,0:05:33.38,0:05:36.27,Default,,0,0,0,,limitation: because standard Euclidean distance
+Dialogue: 0,0:05:36.27,0:05:39.16,Default,,0,0,0,,struggles with categorical and binary features,
+Dialogue: 0,0:05:39.16,0:05:41.80,Default,,0,0,0,,one-hot encoding can distort these spheres.
+Dialogue: 0,0:05:41.80,0:05:45.32,Default,,0,0,0,,Replacing Euclidean distance with heterogeneous metrics
+Dialogue: 0,0:05:45.32,0:05:48.46,Default,,0,0,0,,like H-E-O-M or Gower distance restores geometric
+Dialogue: 0,0:05:48.46,0:05:51.41,Default,,0,0,0,,balance and boosts accuracy on mixed datasets.
+Dialogue: 0,0:05:51.41,0:05:53.81,Default,,0,0,0,,Hopefully, this gives you a clear visual
+Dialogue: 0,0:05:53.81,0:05:56.51,Default,,0,0,0,,intuition for the geometry behind k-NN Model.
+Dialogue: 0,0:05:56.64,0:05:58.05,Default,,0,0,0,,Thank you for watching!
