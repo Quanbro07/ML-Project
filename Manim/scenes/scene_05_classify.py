@@ -302,4 +302,4 @@ class Scene05Classification(KNNBaseScene):
         )
         self.pause("rule3_pause")
 
-        self.play(FadeOut(VGroup(*self.mobjects)), run_time=self.dur("outro_fade"))
+        self.play(FadeOut(Group(*self.mobjects)), run_time=self.dur("outro_fade"))

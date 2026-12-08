@@ -585,7 +585,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         self.play(FadeIn(takeaway, shift=UP * 0.12), run_time=self.dur("p3_takeaway"))
         self.pause("p3_pause")
 
-        self.play(FadeOut(VGroup(*self.mobjects)), run_time=self.dur("p3_fade_out"))
+        self.play(FadeOut(Group(*self.mobjects)), run_time=self.dur("p3_fade_out"))
 
     # =========================================================================
     # CHƯƠNG 6.4: MÀN HÌNH KẾT (END SCREEN — ĐẦY ĐỦ 5 THÀNH VIÊN BẢNG 13)
