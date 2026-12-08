@@ -121,7 +121,7 @@ class Scene1KNNPainPoints(Scene):
             data_dots.add(marker)
 
         plane_label = Text(
-            "Không gian dữ liệu 2D",
+            "2D Feature Space",
             font_size=22,
             color=LIGHT,
             font=TEXT_FONT,
@@ -130,11 +130,11 @@ class Scene1KNNPainPoints(Scene):
         legend = VGroup(
             VGroup(
                 Circle(radius=0.075, color=CLASS_A, fill_opacity=1),
-                Text("Lớp A", font_size=18, color=LIGHT, font=TEXT_FONT),
+                Text("Class A", font_size=18, color=LIGHT, font=TEXT_FONT),
             ).arrange(RIGHT, buff=0.12),
             VGroup(
                 Square(side_length=0.14, color=CLASS_B, fill_opacity=1),
-                Text("Lớp B", font_size=18, color=LIGHT, font=TEXT_FONT),
+                Text("Class B", font_size=18, color=LIGHT, font=TEXT_FONT),
             ).arrange(RIGHT, buff=0.12),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         legend.next_to(plane_label, DOWN, aligned_edge=LEFT, buff=0.22)
@@ -202,7 +202,7 @@ class Scene1KNNPainPoints(Scene):
 
         counter_value.add_updater(update_distance_counter)
         counter_label = Text(
-            "khoảng cách",
+            "distances",
             font_size=18,
             color=MUTED,
             font=TEXT_FONT,
@@ -248,7 +248,7 @@ class Scene1KNNPainPoints(Scene):
             stroke_width=2,
         ).move_to(ORIGIN)
         badge_1 = Text(
-            "k = 1  →  Lớp A",
+            "k = 1  →  Class A",
             font_size=26,
             color=CLASS_A,
             font=TEXT_FONT,
@@ -265,7 +265,7 @@ class Scene1KNNPainPoints(Scene):
         self.wait(paced(5.0))
 
         badge_3 = Text(
-            "k = 3  →  Lớp B",
+            "k = 3  →  Class B",
             font_size=26,
             color=CLASS_B,
             font=TEXT_FONT,
@@ -284,7 +284,7 @@ class Scene1KNNPainPoints(Scene):
         self.wait(paced(5.0))
 
         badge_5 = Text(
-            "k = 5  →  Lớp A",
+            "k = 5  →  Class A",
             font_size=26,
             color=CLASS_A,
             font=TEXT_FONT,
@@ -353,7 +353,7 @@ class Scene2RepresentativeSphere(MovingCameraScene):
         )
 
         title = Text(
-            "Từ “học lười” đến đại diện",
+            "From Lazy Learning to Representatives",
             font_size=34,
             color=LIGHT,
             font=TEXT_FONT,
@@ -527,10 +527,10 @@ class Scene2RepresentativeSphere(MovingCameraScene):
         )
 
         cards = VGroup(
-            self.make_card("Cls(<i>d</i><sub>i</sub>)", "Nhãn lớp", CLASS_A),
-            self.make_card("Sim(<i>d</i><sub>i</sub>)", "Bán kính lớn nhất", LIGHT),
-            self.make_card("Num(<i>d</i><sub>i</sub>)", "Số điểm phủ: 9", LIGHT),
-            self.make_card("Rep(<i>d</i><sub>i</sub>)", "Tọa độ tâm", LIGHT),
+            self.make_card("Cls(<i>d</i><sub>i</sub>)", "Class label", CLASS_A),
+            self.make_card("Sim(<i>d</i><sub>i</sub>)", "Max radius", LIGHT),
+            self.make_card("Num(<i>d</i><sub>i</sub>)", "Covered points: 9", LIGHT),
+            self.make_card("Rep(<i>d</i><sub>i</sub>)", "Center coordinates", LIGHT),
         ).arrange(RIGHT, buff=0.22)
         cards.scale(0.83).to_edge(DOWN, buff=0.55)
 
