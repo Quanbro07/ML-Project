@@ -252,7 +252,7 @@ class Scene03BuildingModel(KNNBaseScene):
         low, high = color_to_rgb(BG_COLOR), color_to_rgb(COLOR_CLASS_A)
         intensity = distances[..., None] / distances.max()
         pixels = np.round(255 * (low + intensity * (high - low))).astype(np.uint8)
-        with TemporaryDirectory(prefix="knn-distances-") as directory:
+        with TemporaryDirectory(prefix="knn-distances-", ignore_cleanup_errors=True) as directory:
             path = Path(directory) / "distances.png"
             Image.fromarray(pixels).resize((432, 432), Image.Resampling.NEAREST).save(path)
             heatmap = ImageMobject(str(path), height=2.60)
