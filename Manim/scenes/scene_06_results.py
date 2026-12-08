@@ -337,8 +337,8 @@ class Scene06ResultsAndOutro(KNNBaseScene):
         ]
         for cfg, dx, col, note in configs:
             # Train bar & Test bar cạnh nhau (scale [60, 100] -> [0.4, 2.2])
-            h_tr = 0.4 + ((cfg["train"] - 60.0) / 40.0) * 1.80
-            h_te = 0.4 + ((cfg["test"] - 60.0) / 40.0) * 1.80
+            h_tr = 0.35 + ((cfg["train"] - 60.0) / 40.0) * 1.45
+            h_te = 0.35 + ((cfg["test"] - 60.0) / 40.0) * 1.45
             b_tr = Rectangle(width=0.62, height=h_tr).set_fill(col, opacity=0.40).set_stroke(col, width=1.8)
             b_te = Rectangle(width=0.62, height=h_te).set_fill(col, opacity=0.92).set_stroke(WHITE, width=1.4)
             b_tr.move_to(np.array([cx_l + dx - 0.36, base_y_l + h_tr / 2.0, 0.0]))
@@ -368,7 +368,7 @@ class Scene06ResultsAndOutro(KNNBaseScene):
             )
 
         legend_l = vn_text("Light bar: Train  |  Solid bar: Test", font_size=FS_CITATION, color=TEXT_MUTED)
-        legend_l.move_to(left_panel.get_top() + DOWN * 0.78)
+        legend_l.move_to(left_panel.get_top() + DOWN * 0.72) 
         left_items.add(legend_l)
 
         self.play(

@@ -45,7 +45,7 @@ from common.styles import (
 class Scene05Classification(KNNBaseScene):
     """Minh họa 3 Luật hình học phân loại mẫu mới trong kNNModel (không dùng LaTeX)."""
 
-    SPEED_SCALE = 1.0
+    SPEED_SCALE = 1.36  
     TIMING = {
         # (4:25 - 4:35) Ẩn toàn bộ điểm huấn luyện, giữ lại 7 hình cầu đại diện + tốc độ O(|M|m)
         "intro_hold_points": 1.2,
@@ -187,7 +187,7 @@ class Scene05Classification(KNNBaseScene):
             "Larger neighborhood carries stronger training evidence",
             accent=COLOR_CLASS_A,
         )
-        cmp_badge.next_to(VGroup(s_blue.circle, s_orange.circle), DOWN, buff=0.20)
+        cmp_badge.to_corner(DL, buff=0.28)
 
         self.play(
             FadeIn(cmp_badge, shift=UP * 0.15),
@@ -231,7 +231,7 @@ class Scene05Classification(KNNBaseScene):
         t3_pos = SCENE5_TEST_POINTS["rule3_outside"]
         t3_3d = np.array([t3_pos[0], t3_pos[1], 0.0])
         t3 = make_test_triangle(t3_pos, color=COLOR_TEST)
-        t3_tag = vn_text("dₜ₃", font_size=FS_SMALL, color=COLOR_TEST, weight="BOLD").next_to(t3, UP, buff=0.10)
+        t3_tag = vn_text("dₜ₃", font_size=FS_SMALL, color=COLOR_TEST, weight="BOLD").next_to(t3, RIGHT, buff=0.12)
 
         self.play(GrowFromCenter(t3), FadeIn(t3_tag), run_time=self.dur("rule3_drop"))
 
@@ -260,7 +260,7 @@ class Scene05Classification(KNNBaseScene):
         self.add(o_inner, b_inner)
 
         lbl_o = vn_text(f"Δ={o_gap:.2f}", font_size=FS_LABEL, color=COLOR_CLASS_B, weight="BOLD")
-        lbl_o.next_to(o_outer.get_center(), UR, buff=0.08)
+        lbl_o.next_to(o_outer.get_center(), UR, buff=0.14)
         lbl_b = vn_text(f"Δ={b_gap:.2f}", font_size=FS_LABEL, color=COLOR_CLASS_A, weight="BOLD")
         lbl_b.next_to(b_outer.get_center(), DL, buff=0.08)
 

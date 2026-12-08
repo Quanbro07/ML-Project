@@ -300,14 +300,14 @@ class Scene1KNNPainPoints(Scene):
             test_point.animate.set_color(CLASS_A).set_fill(CLASS_A),
             run_time=paced(0.9),
         )
-        self.wait(paced(5.0))
+        self.wait(paced(11.5))
 
         self.play(
             FadeOut(VGroup(data_dots, test_point, test_label, radius_circle, badge_5)),
             FadeOut(VGroup(plane_label, legend)),
             run_time=paced(0.8),
         )
-        self.wait(paced(4.0))
+        self.wait(paced(0.5))
 
 
 class Scene2RepresentativeSphere(MovingCameraScene):
