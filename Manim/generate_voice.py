@@ -4,11 +4,8 @@ import sys
 from pathlib import Path
 import edge_tts
 
+# Giọng đọc tiếng Anh chuẩn (Microsoft Edge Neural TTS) với tốc độ chậm nhẹ -4%
 VOICE = "en-US-AndrewNeural"
-# Lưu ý: Máy chủ Microsoft hiện rất chập chờn với kênh "en-US-AndrewMultilingualNeural"
-# (thường xuyên ngắt kết nối close code 1006 / Timeout ngẫu nhiên và không hỗ trợ chỉnh RATE).
-# "en-US-AndrewNeural" là cùng diễn viên lồng tiếng Andrew nhưng chạy trên kênh chuẩn tiếng Anh:
-# ổn định 100% và hỗ trợ chỉnh tốc độ RATE = "-4%" chậm rãi chuẩn phong cách 3Blue1Brown.
 RATE = "-4%"
 MAX_CHUNK_CHARS = 450
 TICKS_PER_SECOND = 10_000_000

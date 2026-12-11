@@ -1,4 +1,4 @@
-Báo cáo Thực nghiệm: Khảo sát Độ dung nạp lỗi () và Ảnh hưởng của Kiểu dữ liệu trong `kNNModel`
+# Báo cáo Thực nghiệm: Khảo sát Độ dung nạp lỗi ($r$) và Ảnh hưởng của Kiểu dữ liệu trong `kNNModel`
 
 > **Phạm vi báo cáo:**
 >

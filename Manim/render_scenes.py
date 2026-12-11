@@ -1,17 +1,16 @@
-"""Render các scene ManimGL của dự án kNNModel, ghép voice và nối video.
+"""Render 6 scene Manim (Community & ManimGL) của dự án kNNModel, ghép voice và nối video.
 
-Đặt file này trong thư mục Manim/ và chạy từ đó:
+Chạy từ thư mục Manim/:
 
-    uv run python render_scenes.py render            # render scene 3-6 (1080p60)
-    uv run python render_scenes.py render 5          # chỉ scene 5
-    uv run python render_scenes.py render 4 5 --low  # bản nháp 480p30, nhanh
-    uv run python render_scenes.py check             # so độ dài video với voice
-    uv run python render_scenes.py voice             # ghép audio/*.mp3 vào video chưa có tiếng
-    uv run python render_scenes.py concat            # nối tất cả thành output/full.mp4
+    python render_scenes.py render            # render toàn bộ 6 cảnh (1080p60)
+    python render_scenes.py render 5          # render riêng cảnh 5
+    python render_scenes.py render 4 5 --low  # bản nháp 480p30 cho cảnh ManimGL
+    python render_scenes.py check             # so độ dài video với voice
+    python render_scenes.py voice             # ghép audio/*.mp3 vào video chưa có tiếng
+    python render_scenes.py concat            # nối tất cả thành output/full.mp4
 
-Voice được đọc từ thư mục Manim/audio/ theo đúng tên file hiện có (AUDIO bên dưới).
-Scene 1, 2 hiện nằm trong scences/knn_scenes.py (Manim Community, khác ManimGL),
-nên chưa render được ở đây. Khi port xong chỉ cần thêm vào SCENES.
+Cảnh 1–2 chạy bằng Manim Community (`manim`), cảnh 3–6 chạy bằng ManimGL (`manimlib`).
+Voice được đọc từ thư mục Manim/audio/ theo bảng ánh xạ AUDIO bên dưới.
 """
 
 import shutil
@@ -139,8 +138,8 @@ def cmd_voice(args: list[str]) -> None:
         if abs(v - a) > 1.0:
             print(f"[scene {n}] CẢNH BÁO: video {v:.1f}s, voice {a:.1f}s -> cần chỉnh TIMING trong scene")
         tmp = video.with_suffix(".voice.mp4")
-        # Voice dài hơn video: giữ khung hình cuối cho đủ thời lượng (tạm, đến khi chỉnh TIMING).
-        # Video dài hơn voice: thêm im lặng cuối. Không dùng -shortest để khỏi cắt voice.
+        # Nếu voice dài hơn video, giữ khung hình cuối cho khớp thời lượng audio;
+        # nếu video dài hơn voice, đệm im lặng ở cuối để không cắt tiếng.
         gap = a - v
         if gap > 0.05:
             vcodec = ["-vf", f"tpad=stop_mode=clone:stop_duration={gap:.3f}", "-c:v", "libx264", "-crf", "18"]

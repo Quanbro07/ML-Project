@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Nguyễn Thanh Trúc", email = "nguyenthanhtruc.9a4.28@gmail." }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "edge-tts>=7.4.2",
     "ipykernel>=7.4.0",

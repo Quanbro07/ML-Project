@@ -1,6 +1,0 @@
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_01.mp4'
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_02.mp4'
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_03.mp4'
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_04.mp4'
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_05.mp4'
-file 'D:/HCMUS/Machine Learning/KNNModal/ML-Project/Manim/output/scene_06.mp4'
